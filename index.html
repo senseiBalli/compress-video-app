@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <title>CompressClips</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #222;
+      --fg-muted: #666;
+      --border: #ccc;
+      --accent: #4caf50;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121212;
+        --fg: #eee;
+        --fg-muted: #aaa;
+        --border: #333;
+        --accent: #4caf50;
+      }
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--fg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 22px; font-weight: 600; }
+
+    .drop {
+      width: 100%;
+      max-width: 500px;
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 40px;
+      text-align: center;
+      color: var(--fg-muted);
+      transition: border .2s;
+    }
+    .drop:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .targets {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      cursor: pointer;
+      color: var(--fg);
+    }
+    button.active {
+      background: var(--border);
+    }
+    #compress {
+      background: var(--accent);
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 12px 18px;
+    }
+    #compress:disabled {
+      opacity: .4;
+      cursor: default;
+    }
+
+    .row { max-width: 500px; width: 100%; }
+
+    .progress {
+      height: 10px;
+      background: var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      width: 100%;
+      max-width: 500px;
+    }
+    .bar {
+      height: 100%; width: 0%;
+      background: var(--accent);
+      transition: width .2s;
+    }
+  </style>
+</head>
+<body>
+  <div class="title">
+    <h1>Compressão de Vídeo</h1>
+  </div>
+  <div class="drop" id="drop">Arrasta aqui o vídeo</div>
+  <div class="targets">
+    <button data-mb="10" class="active">10 MB</button>
+    <button data-mb="25">25 MB</button>
+    <button data-mb="50">50 MB</button>
+    <button data-mb="100">100 MB</button>
+  </div>
+  <div class="row">Ficheiro: <span id="file" class="file">nenhum</span></div>
+  <button id="compress">Comprimir</button>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="row" id="message"></div>
+  <script src="renderer.js"></script>
+</body>
+</html>
