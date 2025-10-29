@@ -4,8 +4,10 @@ const fs = require('fs')
 const { app, BrowserWindow, ipcMain } = require('electron')
 const { spawn, execSync } = require('child_process')
 
-const ffmpegPath = require('ffmpeg-static')
-const ffprobePath = require('ffprobe-static').path
+const ffmpegRaw = require('ffmpeg-static')
+const ffmpegPath = ffmpegRaw.replace('app.asar', 'app.asar.unpacked')
+const ffprobeRaw = require('ffprobe-static').path
+const ffprobePath = ffprobeRaw.replace('app.asar', 'app.asar.unpacked')
 
 let win
 
